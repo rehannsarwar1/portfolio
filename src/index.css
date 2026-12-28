@@ -219,7 +219,11 @@ footer { display: grid; gap: 1.25rem; justify-items: start; }
   .app-phone { height: clamp(8rem, 91svh - 31rem, 24rem); }
   .experience ol { margin-bottom: 0; }
   .experience li { font-size: 1rem; }
-  .skills { margin-top: 1rem; }
+  .skills {
+    --pad: 1.1rem; display: flex; gap: calc(2 * var(--pad)); padding: var(--pad); margin-top: 1.25rem;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none;
+  }
+  .skills > div { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
   .shots { --shot: clamp(8rem, 91svh - 31.2rem, 26rem); }
   /* The current PrimeLedge screen sits in the middle, with an arrow on each side. */
   .shots { padding-inline: calc(50vw - var(--shot) * 0.241); scroll-padding-inline: 0; scrollbar-width: none; }
@@ -233,16 +237,18 @@ footer { display: grid; gap: 1.25rem; justify-items: start; }
   .case-text h2, .case-text .lead, .facts { grid-column: 1 / -1; }
   .case-text .arrows { margin: 0; gap: 0.5rem; }
   .case-text .arrows span { position: absolute; opacity: 0; }
-  .skills { gap: 0.9rem 1.25rem; font-size: 0.9rem; line-height: 1.45; }
+  .skills { font-size: 1rem; }
   .facts, .demo p, .app-text p { font-size: 0.95rem; line-height: 1.45; }
-}
-@media (max-width: 700px) and (max-height: 780px) {
-  .skills { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .skills > div { flex: 0 0 75%; scroll-snap-align: start; }
 }
 @media (max-width: 700px) and (max-height: 700px) {
   section, footer { padding-block: 0.6rem; }
   .lead { font-size: 0.95rem; line-height: 1.4; }
+}
+@media (max-width: 700px) and (max-height: 660px) {
+  .hero .stage { height: 7.5rem; }
+  .queue { height: 9.5rem; }
+  .demo { gap: 0.9rem; }
+  .experience li { padding-block: 0.6rem; }
 }
 @media (max-width: 340px) {
   :root { font-size: 0.9rem; }

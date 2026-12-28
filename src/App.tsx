@@ -335,6 +335,7 @@ function Header() {
 export default function App() {
   const factRow = useRef<HTMLUListElement>(null)
   const shotRow = useRef<HTMLDivElement>(null)
+  const skillRow = useRef<HTMLDListElement>(null)
   const jobRow = useRef<HTMLOListElement>(null)
   const [online, setOnline] = useState(true)
   useEffect(() => {
@@ -439,7 +440,7 @@ export default function App() {
             ))}
           </ol>
           <Arrows row={jobRow} count={jobs.length} noun="job" />
-          <dl className="skills">
+          <dl className="skills" ref={skillRow}>
             {skills.map(([k, v]) => (
               <div key={k}>
                 <dt>{k}</dt>
@@ -447,6 +448,7 @@ export default function App() {
               </div>
             ))}
           </dl>
+          <Arrows row={skillRow} count={skills.length} noun="skill group" />
         </section>
       </main>
 
